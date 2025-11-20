@@ -13,6 +13,12 @@
     state: restarted
     enabled: true
 
+- name: Restart fail2ban
+  ansible.builtin.systemd:
+    name: fail2ban
+    state: restarted
+    enabled: true
+
 - name: Reload immotep
   ansible.builtin.systemd:
     name: immotep
