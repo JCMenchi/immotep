@@ -197,10 +197,8 @@ func aggregateDepartments(db *gorm.DB) {
 	colList := fmt.Sprintf("%s as year, transactions.department_code as code, MIN(departments.name) as name, AVG(transactions.price_psqm) as avgPricePSQM",
 		func() string {
 			if db.Dialector.Name() == "sqlite" {
-				log.Debugf("Using SQLITE year extract syntax.\n")
 				return SQLITE_QUERY_YEAR_EXTRACT
 			} else {
-				log.Debugf("Using POSTGRES year extract syntax.\n")
 				return POSTGRES_QUERY_YEAR_EXTRACT
 			}
 		}())
@@ -289,10 +287,8 @@ func aggregateRegions(db *gorm.DB) {
 	colList := fmt.Sprintf("%s as year, cities.code_region as code, MIN(regions.name) as name, AVG(transactions.price_psqm) as avgPricePSQM",
 		func() string {
 			if db.Dialector.Name() == "sqlite" {
-				log.Debugf("Using SQLITE year extract syntax.\n")
 				return SQLITE_QUERY_YEAR_EXTRACT
 			} else {
-				log.Debugf("Using POSTGRES year extract syntax.\n")
 				return POSTGRES_QUERY_YEAR_EXTRACT
 			}
 		}())

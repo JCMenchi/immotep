@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from 'react-redux';
 
-import { GeoJSON, Tooltip } from "react-leaflet";
+import { GeoJSON, Tooltip, useMapEvents } from "react-leaflet";
 import service from './poi_service'
 import { getColorFromPrice } from "./maputils";
-
-import { useMapEvents } from "react-leaflet";
 
 import {
     changeAvgPrice,

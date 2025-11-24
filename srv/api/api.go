@@ -94,6 +94,8 @@ func BuildRouter(dsn, staticDir string, debug bool) *gin.Engine {
 
 	apigroup := engine.Group("/api")
 	addRoutes(apigroup)
+	addPOIRoutes(apigroup)
+	addCityRoutes(apigroup)
 
 	engine.GET("/info", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "UP"})
@@ -147,13 +149,9 @@ type POISQuery struct {
 // It wires handlers for:
 //   - GET  /api/pois        : query POIs with optional filters
 //   - POST /api/pois/filter : bounding-box search for POIs
-//   - GET  /api/cities      : list cities (optional department filter)
-//   - POST /api/cities      : bounding-box search for cities
-//   - GET  /api/regions     : list regions
-//   - GET  /api/departments : list departments
 //
 // Handlers lazily ensure immotepDB is connected (reconnect using immotepDSN).
-func addRoutes(rg *gin.RouterGroup) {
+func addPOIRoutes(rg *gin.RouterGroup) {
 
 	/*
 		/pois?zip={}&limit={}&dep={}&after={}
@@ -229,6 +227,17 @@ func addRoutes(rg *gin.RouterGroup) {
 		c.JSON(200, pois)
 	})
 
+}
+
+// addRoutes registers all API endpoints on the provided router group.
+//
+// It wires handlers for:
+//   - GET  /api/cities      : list cities (optional department filter)
+//   - POST /api/cities      : bounding-box search for cities
+//
+// Handlers lazily ensure immotepDB is connected (reconnect using immotepDSN).
+func addCityRoutes(rg *gin.RouterGroup) {
+
 	/*
 		/city?limit={}&dep={}
 	*/
@@ -289,6 +298,17 @@ func addRoutes(rg *gin.RouterGroup) {
 		}
 		c.JSON(200, infos)
 	})
+
+}
+
+// addRoutes registers all API endpoints on the provided router group.
+//
+// It wires handlers for:
+//   - GET  /api/regions     : list regions
+//   - GET  /api/departments : list departments
+//
+// Handlers lazily ensure immotepDB is connected (reconnect using immotepDSN).
+func addRoutes(rg *gin.RouterGroup) {
 
 	rg.GET("/regions", func(c *gin.Context) {
 		if immotepDB == nil {

@@ -100,7 +100,7 @@ func GeocodeDB(dsn string, incremental bool, depcode string) {
 		return
 	}
 
-	bar := pb.Default.Start(int(2 * count))
+	bar := pb.Default.Start(int(count))
 
 	// batch size 5000
 	var batchSize int = int(count / 100)
@@ -150,7 +150,7 @@ func GeocodeDB(dsn string, incremental bool, depcode string) {
 			if err == io.EOF {
 				break
 			}
-			bar.Increment()
+
 			if len(row) > 6 && row[0] != "" {
 
 				trid, _ := strconv.Atoi(row[0])
