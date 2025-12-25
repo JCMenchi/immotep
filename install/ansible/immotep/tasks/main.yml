@@ -10,6 +10,27 @@
 - name: Populate service facts
   ansible.builtin.service_facts:
 
+- name: 'Disable some Services'
+  service:
+    name: "{{item}}"
+    state: stopped
+    enabled: no
+  loop:
+    - cron.service
+    - ModemManager.service
+    - packagekitd.service
+    - polkit.service
+    - dbusd.service
+    - unattended-upgrades.service
+  when: ansible_facts.services[item] is defined
+  ignore_errors: true
+
+#- ansible.posix.sysctl:
+#    name: systemd.getty_auto
+#    value: no
+#    state: present
+#    sysctl_set: true#
+
 - name: enable UFW
   ufw:
     state: enabled
