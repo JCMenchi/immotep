@@ -1,29 +1,6 @@
-body, html {
-  height: 100%;
-  margin: 4px;
-  overflow: hidden;
-}
+@import "tailwindcss";
 
-.container {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-}
-
-.top {
-  background-color: brown;
-  text-align: center;
-}
-
-.middle {
-  flex-grow: 1;
-  overflow-y: auto;
-  min-height: 0;
-  background-color: yellow;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 #mapid {
   flex-grow: 1;

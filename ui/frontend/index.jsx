@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import { Provider } from 'react-redux';
 import { createRoot } from 'react-dom/client';
 
-
-import '@fontsource/roboto';
+// Tailwind CSS import
+import './App.css';
 
 // import i18n (needs to be bundled ;)) 
 import './i18n';

@@ -4,9 +4,8 @@
 import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 
-// MUI components
-import { Button, Grid, FormControl, IconButton, InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material';
-import { LocationOnSharp } from '@mui/icons-material';
+// Lucide React icons
+import { MapPin } from 'lucide-react';
 
 // redux actions and selectors
 import {
@@ -42,7 +41,7 @@ import service from './poi_service';
  * ```jsx
  * <Menubar />
  * ```
- * @returns {JSX.Element} A Material-UI Grid container with navigation controls
+ * @returns {JSX.Element} A Tailwind CSS container with navigation controls
  */
 export default function Menubar() {
     // state from redux global store
@@ -132,19 +131,18 @@ export default function Menubar() {
 
     return (
 
-        <Grid container spacing={1} direction='row' alignItems='center' style={{ paddingTop: 8, paddingBottom: 8 }}>
-            <Grid style={{ flexGrow: 0 }}>
-                <Typography variant='h5'>
+        <div className="flex flex-row items-center gap-1 py-2 px-2 bg-gray-100 dark:bg-gray-800">
+            <div className="flex-shrink-0">
+                <h5 className="text-lg font-semibold text-gray-900 dark:text-white whitespace-nowrap">
                     {avgprice > 0 && `Prix Moyen: ${avgprice.toFixed(0)} € `}
                     {avgpriceSQM > 0 && ` ${avgpriceSQM.toFixed(0)} €/m² `}
-                </Typography>
-            </Grid>
+                </h5>
+            </div>
 
-            <Grid style={{ flexGrow: 1 }}>
-                <TextField
-                    fullWidth
-                    type='text'
-                    label={"Address"}
+            <div className="flex-1">
+                <input
+                    type="text"
+                    placeholder="Address"
                     value={currentAddress}
                     onChange={(event) => {
                         setCurrentAddress(event.target.value);
@@ -157,54 +155,51 @@ export default function Menubar() {
                             loadAddress(currentAddress);
                         }
                     }}
-                    disabled={false}
-                    variant='outlined'
-                    slotProps={{
-                        htmlInput: { style: { textAlign: 'left' } }
-                    }}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 />
-            </Grid>
+            </div>
 
-            <Grid style={{ flexGrow: 0 }}>
-                <Button variant="outlined" onClick={() => {loadAddress(currentAddress);}}>
+            <div className="flex-shrink-0">
+                <button 
+                    onClick={() => {loadAddress(currentAddress);}}
+                    className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:bg-gray-600"
+                >
                    Go
-                </Button>
-            </Grid>
+                </button>
+            </div>
 
-            <Grid style={{ flexGrow: 0 }}>
-                <FormControl>
-                    <InputLabel size="small" id="select-year-label">Year</InputLabel>
-                    <Select
-                        labelId="select-year-label"
+            <div className="flex-shrink-0">
+                <div className="relative">
+                    <label htmlFor="select-year" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Year</label>
+                    <select
                         id="select-year"
-                        variant='outlined'
                         value={currentYear}
-                        label={"Year"}
                         onChange={(event) => {
                             setYear(event.target.value);
                             dispatch(changeYear(event.target.value));
-                        }}>
-                        <MenuItem value={-1}>
-                        <em>All</em>
-                        </MenuItem>
-                        <MenuItem value={2016}>2016</MenuItem>
-                        <MenuItem value={2017}>2017</MenuItem>
-                        <MenuItem value={2018}>2018</MenuItem>
-                        <MenuItem value={2019}>2019</MenuItem>
-                        <MenuItem value={2020}>2020</MenuItem>
-                        <MenuItem value={2021}>2021</MenuItem>
-                        <MenuItem value={2022}>2022</MenuItem>
-                        <MenuItem value={2023}>2023</MenuItem>
-                        <MenuItem value={2024}>2024</MenuItem>
-                        <MenuItem value={2025}>2025</MenuItem>
-                    </Select>
-               </FormControl>
-            </Grid>
+                        }}
+                        className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    >
+                        <option value={-1}>All</option>
+                        <option value={2016}>2016</option>
+                        <option value={2017}>2017</option>
+                        <option value={2018}>2018</option>
+                        <option value={2019}>2019</option>
+                        <option value={2020}>2020</option>
+                        <option value={2021}>2021</option>
+                        <option value={2022}>2022</option>
+                        <option value={2023}>2023</option>
+                        <option value={2024}>2024</option>
+                        <option value={2025}>2025</option>
+                    </select>
+               </div>
+            </div>
             
-            <Grid style={{ flexGrow: 0 }}>
-                <TextField
-                    type='number'
-                    label={"Limit"}
+            <div className="flex-shrink-0">
+                <label htmlFor="limit-input" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Limit</label>
+                <input
+                    id="limit-input"
+                    type="number"
                     style={{ width: 80 }}
                     value={currentLimit}
                     onChange={(event) => {
@@ -215,19 +210,21 @@ export default function Menubar() {
                             dispatch(changeQueryLimit(Number(currentLimit)));
                         }
                     }}
-                    disabled={false}
-                    variant='outlined'
-                    inputProps={{ style: { textAlign: 'right' } }}
+                    className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white text-right"
                 />
-            </Grid>
+            </div>
            
-            <Grid>
-                <IconButton size="small" onClick={() => findMe()} >
-                  <LocationOnSharp />
-                </IconButton>
-            </Grid>
+            <div>
+                <button 
+                    onClick={() => findMe()} 
+                    className="p-2 text-gray-700 hover:text-blue-600 focus:outline-none dark:text-gray-300 dark:hover:text-blue-400"
+                    title="Find my location"
+                >
+                  <MapPin size={20} />
+                </button>
+            </div>
 
-        </Grid>
+        </div>
     );
 }
 

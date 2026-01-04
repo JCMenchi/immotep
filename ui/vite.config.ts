@@ -3,10 +3,11 @@ import { coverageConfigDefaults, configDefaults } from 'vitest/config'
 
 import react from "@vitejs/plugin-react";
 import oxlintPlugin from 'vite-plugin-oxlint'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   base: '/immotep/',
-  plugins: [react(), oxlintPlugin()],
+  plugins: [react(), tailwindcss(), oxlintPlugin()],
   server: {
     proxy: {
       '/api': {
