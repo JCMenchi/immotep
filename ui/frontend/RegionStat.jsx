@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 import { GeoJSON, Tooltip } from "react-leaflet";
 import service from './poi_service'
