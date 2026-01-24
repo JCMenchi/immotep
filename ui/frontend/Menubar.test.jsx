@@ -15,7 +15,7 @@ describe('Menubar', () => {
 
   it('updates the address when typing in the address field', () => {
     render(<Provider store={store}><Menubar /></Provider>);
-    const addressInput = screen.getByLabelText('Address');
+    const addressInput = screen.getByPlaceholderText('Address');
     fireEvent.change(addressInput, { target: { value: '123 Main St' } });
     expect(addressInput.value).toBe('123 Main St');
   });
@@ -41,7 +41,7 @@ describe('Menubar', () => {
   it('search address bar', async () => {
     const dispatch = vi.spyOn(store, 'dispatch');
     render(<Provider store={store}><Menubar /></Provider>);
-    const addressInput = screen.getByLabelText('Address');
+    const addressInput = screen.getByPlaceholderText('Address');
     fireEvent.change(addressInput, { target: { value: 'Avenue Gustave Eiffel Paris' } });
     fireEvent.keyUp(addressInput, { key: 'Enter' });
     await waitFor(() => expect(dispatch).toHaveBeenCalled())
