@@ -233,12 +233,14 @@ func GetPOIFromBounds(db *gorm.DB, NElat, NELong, SWlat, SWLong float64, limit i
 
 	var info BoundedTransactionInfo
 
-	whereClause := fmt.Sprintf("lat < %v AND lat > %v AND long < %v AND long > %v", NElat, SWlat, NELong, SWLong)
+	whereClause := db.Where("lat < ? AND lat > ? AND long < ? AND long > ?", NElat, SWlat, NELong, SWLong)
 
 	if year > 0 {
-		whereClause = fmt.Sprintf("%v AND date >= '%v-01-01' AND date < '%v-01-01'", whereClause, year, year+1)
+		startYear := fmt.Sprintf("%v-01-01", year)
+		endYear := fmt.Sprintf("%v-01-01", year+1)
+		whereClause = db.Where("lat < ? AND lat > ? AND long < ? AND long > ? AND date >= ? AND date < ?", NElat, SWlat, NELong, SWLong, startYear, endYear)
 	} else if after != "" {
-		whereClause = fmt.Sprintf("%v AND date > \"%v\"", whereClause, after)
+		whereClause = db.Where("lat < ? AND lat > ? AND long < ? AND long > ? AND date > ?", NElat, SWlat, NELong, SWLong, after)
 	}
 
 	if limit <= 0 {
@@ -247,7 +249,7 @@ func GetPOIFromBounds(db *gorm.DB, NElat, NELong, SWlat, SWLong float64, limit i
 		limit = 500
 	}
 
-	result := db.Where(whereClause).Order("date DESC").Limit(limit).Find(&info.Trans)
+	result := whereClause.Order("date DESC").Limit(limit).Find(&info.Trans)
 
 	if result.Error != nil {
 		log.Errorf("GetPOIFromBounds err: %v\n", result.Error)
